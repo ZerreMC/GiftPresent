@@ -1,0 +1,137 @@
+<mxfile host="Electron" agent="OpenAI">
+  <diagram id="gift-organizer-model" name="Data model">
+    <mxGraphModel dx="2697" dy="3134" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-55" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.49;exitY=1.009;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERoneToMany;endFill=0;exitPerimeter=0;" target="lXd1Mo_iiPDhxjQ5Qukl-8">
+          <mxGeometry relative="1" x="0.2801" as="geometry">
+            <Array as="points">
+              <mxPoint x="400.7" y="253" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-58" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=-0.007;exitY=0.586;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;exitPerimeter=0;" target="lXd1Mo_iiPDhxjQ5Qukl-19">
+          <mxGeometry relative="1" x="0.0017" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="274.8" />
+              <mxPoint x="680" y="360" />
+              <mxPoint x="365" y="360" />
+            </Array>
+            <mxPoint x="370" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-1" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="USER_PROFILES" vertex="1">
+          <mxGeometry height="150" width="430" x="190" y="-70" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-2" parent="lXd1Mo_iiPDhxjQ5Qukl-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ id:&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;UUID&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&amp;nbsp;&amp;lt;&amp;lt;PK, FK auth.users&amp;gt;&amp;gt;&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;+ display_name: VARCHAR&lt;/div&gt;&lt;div&gt;+ email: VARCHAR&lt;/div&gt;&lt;div&gt;+ avatar_url: TEXT&lt;/div&gt;&lt;div&gt;+ created_at: TIMESTAMPTZ&lt;/div&gt;&lt;div&gt;+ updated_at: TIMESTAMPTZ&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="430" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-56" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-57" connectable="0" parent="lXd1Mo_iiPDhxjQ5Qukl-56" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;1:1&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0182" y="2" as="geometry">
+            <mxPoint x="13" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-7" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;PEOPLE&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="280" width="430" x="740" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-8" parent="lXd1Mo_iiPDhxjQ5Qukl-7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ id: UUID &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br&gt;+ owner_id: UUID &amp;lt;&amp;lt;FK USER_PROFILES&amp;gt;&amp;gt;&lt;br&gt;+ name: VARCHAR&lt;br&gt;+ surname: VARCHAR [nullable]&lt;br&gt;+ nickname: VARCHAR [nullable]&lt;br&gt;+ relationship: ENUM(&#39;FRIEND&#39;, &#39;RELATIONSHIP&#39;, &#39;FAMILY&#39;, &lt;br&gt;&#39;ACQUAINTANCE&#39;)&lt;br&gt;+ birthday: DATE [nullable]&lt;br&gt;+ description: TEXT [nullable]&lt;br&gt;+ height_cm: SMALLINT [nullable]&lt;br&gt;+ weight_kg: DECIMAL [nullable]&lt;br&gt;+ clothing_size: VARCHAR [nullable]&lt;br&gt;+ shoe_size: DECIMAL [nullable]&lt;br&gt;+ ring_size: VARCHAR [nullable]&lt;br&gt;+ created_at: TIMESTAMPTZ&lt;br&gt;+ updated_at: TIMESTAMPTZ&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="254" width="430" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-60" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-11" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;PERSON_PREFERENCES&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="176" width="340" x="785" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-12" parent="lXd1Mo_iiPDhxjQ5Qukl-11" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ id: UUID &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br&gt;+ person_id: UUID &amp;lt;&amp;lt;FK, UNIQUE PEOPLE&amp;gt;&amp;gt;&lt;br&gt;+ budget_min: DECIMAL [nullable]&lt;br&gt;+ budget_max: DECIMAL [nullable]&lt;br&gt;+ currency: VARCHAR(3)&lt;br&gt;+ additional_notes: TEXT [nullable]&lt;br&gt;+ recommendation_enabled: BOOLEAN&lt;br&gt;+ updated_at: TIMESTAMPTZ&lt;br&gt;&lt;br&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="150" width="340" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-59" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-15" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;INTERESTS&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="176" width="310" x="210" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-16" parent="lXd1Mo_iiPDhxjQ5Qukl-15" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ id: UUID &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br&gt;+ name: VARCHAR&lt;br&gt;+ description: TEXT [nullable]&lt;br&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="150" width="310" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-19" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;PERSON_INTERESTS&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="176" width="310" x="210" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-20" parent="lXd1Mo_iiPDhxjQ5Qukl-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ person_id: UUID &amp;lt;&amp;lt;PK, FK PEOPLE&amp;gt;&amp;gt;&lt;br&gt;+ interest_id: UUID &amp;lt;&amp;lt;PK, FK INTERESTS&amp;gt;&amp;gt;&lt;br&gt;+ relevance: SMALLINT&lt;br&gt;+ notes: TEXT [nullable]&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="150" width="310" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-61" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-65" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-21" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;CATEGORIES&lt;br&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="110" width="350" x="780" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-22" parent="lXd1Mo_iiPDhxjQ5Qukl-21" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ id: UUID &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br&gt;+ parent_id: UUID &amp;lt;&amp;lt;FK CATEGORIES, nullable&amp;gt;&amp;gt;&lt;br&gt;+ name: VARCHAR&lt;br&gt;+ description: TEXT [nullable]&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="84" width="350" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-25" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;PERSON_PREFERENCE_CATEGORIES&lt;br/&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="150" width="490" x="710" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-26" parent="lXd1Mo_iiPDhxjQ5Qukl-25" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ person_preference_id: UUID &amp;lt;&amp;lt;PK, FK PERSON_PREFERENCES&amp;gt;&amp;gt;&lt;br&gt;+ category_id: UUID &amp;lt;&amp;lt;PK, FK CATEGORIES&amp;gt;&amp;gt;&lt;br&gt;&lt;code style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); white-space: normal;&quot;&gt;+ preference_type: ENUM(&#39;&lt;/code&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;&lt;font face=&quot;Helvetica&quot;&gt;&lt;span style=&quot;white-space: normal;&quot;&gt;prefer&#39;, &#39;exclude&#39;)&lt;br&gt;&lt;/span&gt;&lt;/font&gt;&lt;/span&gt;&lt;/code&gt;+ weight: SMALLINT [nullable]&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="124" width="490" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-66" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-29" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;BRANDS&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="150" width="400" x="1340" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-30" parent="lXd1Mo_iiPDhxjQ5Qukl-29" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ id: UUID &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br&gt;+ name: VARCHAR&lt;br&gt;+ website: TEXT [nullable]&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="124" width="400" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-64" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;startArrow=ERmany;startFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-33" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;PERSON_PREFERENCE_BRANDS&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="176" width="460" x="1310" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-34" parent="lXd1Mo_iiPDhxjQ5Qukl-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ person_preference_id: UUID &amp;lt;&amp;lt;PK, FK PERSON_PREFERENCES&amp;gt;&amp;gt;&lt;br&gt;+ brand_id: UUID &amp;lt;&amp;lt;PK, FK BRANDS&amp;gt;&amp;gt;&lt;br&gt;+ preference_type: ENUM(&#39;&lt;/code&gt;prefer&#39;, &#39;exclude&#39;)&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="150" width="460" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-72" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-38" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;PRODUCTS&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="246" width="270" x="1405" y="1019" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-39" parent="lXd1Mo_iiPDhxjQ5Qukl-38" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ id: UUID &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br&gt;+ category_id: UUID &amp;lt;&amp;lt;FK CATEGORIES&amp;gt;&amp;gt;&lt;br&gt;+ brand_id: UUID &amp;lt;&amp;lt;FK BRANDS, nullable&amp;gt;&amp;gt;&lt;br&gt;+ name: VARCHAR&lt;br&gt;+ description: TEXT [nullable]&lt;br&gt;+ price: DECIMAL&lt;br&gt;+ currency: VARCHAR(3)&lt;br&gt;+ product_url: TEXT [nullable]&lt;br&gt;+ image_url: TEXT [nullable]&lt;br&gt;+ is_available: BOOLEAN&lt;br&gt;+ created_at: TIMESTAMPTZ&lt;br&gt;+ updated_at: TIMESTAMPTZ&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="220" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-71" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-51">
+          <mxGeometry relative="1" x="0.0005" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-74" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;startArrow=ERmany;startFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-42" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;GIFT_LISTS&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="220" width="290" x="810" y="-220" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-43" parent="lXd1Mo_iiPDhxjQ5Qukl-42" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ id: UUID &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br&gt;+ person_id: UUID &amp;lt;&amp;lt;FK PEOPLE&amp;gt;&amp;gt;&lt;br&gt;+ title: VARCHAR&lt;br&gt;+ occasion: VARCHAR [nullable]&lt;br&gt;+ target_date: DATE [nullable]&lt;br&gt;+ budget_min: DECIMAL [nullable]&lt;br&gt;+ budget_max: DECIMAL [nullable]&lt;br&gt;+ status: ENUM&lt;br&gt;+ created_at: TIMESTAMPTZ&lt;br&gt;+ updated_at: TIMESTAMPTZ&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="194" width="290" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-51" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;GIFT_LIST_ITEMS&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="228" width="410" x="1830" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-52" parent="lXd1Mo_iiPDhxjQ5Qukl-51" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;+ id: UUID &amp;lt;&amp;lt;PK&amp;gt;&amp;gt;&lt;br&gt;+ gift_list_id: UUID &amp;lt;&amp;lt;FK GIFT_LISTS&amp;gt;&amp;gt;&lt;br&gt;+ product_id: UUID &amp;lt;&amp;lt;FK PRODUCTS, nullable&amp;gt;&amp;gt;&lt;br&gt;+ custom_name: VARCHAR [nullable]&lt;br&gt;+ custom_url: TEXT [nullable]&lt;br&gt;+ price_at_add: DECIMAL [nullable]&lt;br&gt;+ currency: VARCHAR(3)&lt;br&gt;+ priority: SMALLINT&lt;br&gt;+ status: ENUM&lt;br&gt;+ notes: TEXT [nullable]&lt;br&gt;+ created_at: TIMESTAMPTZ&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="202" width="410" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="lXd1Mo_iiPDhxjQ5Qukl-62" edge="1" parent="1" source="lXd1Mo_iiPDhxjQ5Qukl-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=-0.007;entryY=0.412;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=ERmany;endFill=0;" target="lXd1Mo_iiPDhxjQ5Qukl-34" value=" ">
+          <mxGeometry relative="1" x="-0.0173" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
