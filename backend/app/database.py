@@ -1,6 +1,7 @@
 """PostgreSQL connection pool and request-scoped connection dependency."""
 
 from collections.abc import AsyncIterator
+from urllib.parse import urlsplit
 
 from fastapi import Request
 from psycopg import AsyncConnection
@@ -13,13 +14,35 @@ from app.core import Settings
 
 def create_pool() -> AsyncConnectionPool:
     """Create the application connection pool without opening it."""
-    conninfo = make_conninfo(
-        host=Settings.DATABASE_HOST,
-        port=Settings.DATABASE_PORT,
-        dbname=Settings.DATABASE_NAME,
-        user=Settings.DATABASE_USERNAME,
-        password=Settings.DATABASE_PASSWORD,
-    )
+    if Settings.DATABASE_URL:
+        # Supabase CLI exports DB_URL with the local PostgreSQL connection
+        # details. Keep it as a URL; psycopg parses and safely handles it.
+        parsed_url = urlsplit(Settings.DATABASE_URL)
+        if parsed_url.scheme not in {"postgres", "postgresql"}:
+            raise ValueError("DATABASE_URL must use postgres:// or postgresql://")
+        conninfo = Settings.DATABASE_URL
+    else:
+        required = {
+            "DATABASE_USERNAME": Settings.DATABASE_USERNAME,
+            "DATABASE_PASSWORD": Settings.DATABASE_PASSWORD,
+            "DATABASE_HOST": Settings.DATABASE_HOST,
+            "DATABASE_PORT": Settings.DATABASE_PORT,
+            "DATABASE_NAME": Settings.DATABASE_NAME,
+        }
+        missing = [name for name, value in required.items() if value is None]
+        if missing:
+            raise RuntimeError(
+                "Database configuration is incomplete; set DATABASE_URL or: "
+                + ", ".join(missing)
+            )
+        conninfo = make_conninfo(
+            host=Settings.DATABASE_HOST,
+            port=Settings.DATABASE_PORT,
+            dbname=Settings.DATABASE_NAME,
+            user=Settings.DATABASE_USERNAME,
+            password=Settings.DATABASE_PASSWORD,
+        )
+
     return AsyncConnectionPool(
         conninfo=conninfo,
         min_size=1,
