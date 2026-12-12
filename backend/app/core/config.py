@@ -33,12 +33,17 @@ class _Settings(BaseSettings):
     # Frontend Variables
     FRONTEND_URL: str | None = Field(default=None, min_length=1)
 
-    # Database Variables
-    DATABASE_USERNAME: str = Field(default=..., min_length=1)
-    DATABASE_PASSWORD: str = Field(default=..., min_length=1)
-    DATABASE_HOST: str = Field(default=..., min_length=1)
-    DATABASE_PORT: int = Field(default=..., ge=1, le=65535)
-    DATABASE_NAME: str = Field(default=..., min_length=1)
+    DATABASE_URL: str | None = Field(default=None, min_length=1)
+    DATABASE_USERNAME: str | None = Field(default=None, min_length=1)
+    DATABASE_PASSWORD: str | None = Field(default=None, min_length=1)
+    DATABASE_HOST: str | None = Field(default=None, min_length=1)
+    DATABASE_PORT: int | None = Field(default=None, ge=1, le=65535)
+    DATABASE_NAME: str | None = Field(default=None, min_length=1)
+
+    # Supabase Auth
+    SUPABASE_URL: str | None = Field(default=None, min_length=1)
+    SUPABASE_JWT_SECRET: str | None = Field(default=None, min_length=1)
+    SUPABASE_JWT_AUDIENCE: str = Field(default="authenticated", min_length=1)
 
     model_config = SettingsConfigDict(
         env_file=REPOSITORY_ROOT / ".env",
