@@ -7,11 +7,11 @@ import PeopleFilters from './PeopleFilters.jsx'
 import SortDropdown from './SortDropdown.jsx'
 import ErrorState from '../ErrorState.jsx'
 import { getBirthday } from './personDates.js'
+import { normalizeText as normalize } from '../../utils/normalizeText.js'
 
 const relationships = { FAMILY: 'Familia', FRIEND: 'Amigos', RELATIONSHIP: 'Pareja', ACQUAINTANCE: 'Conocidos' }
 const relationshipKey = value => value === 'FRIENDS' ? 'FRIEND' : value
 
-const normalize = value => (value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim().replace(/\s+/g, ' ')
 const buttonClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-button bg-secondary px-5 py-3 text-sm font-semibold text-background active:opacity-75'
 
 // La API proporcionará people, pending, error y onRetry. Conservar people al actualizar.
