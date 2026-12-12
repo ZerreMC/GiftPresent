@@ -1,14 +1,12 @@
-﻿import Skeleton from 'react-loading-skeleton'
+import Skeleton from 'react-loading-skeleton'
 import { Link } from 'react-router-dom'
+import { formatDaysRemaining } from './formatDaysRemaining.js'
 import { Gift } from 'lucide-react'
 
 export default function EventCard({ event, loading }) {
   if (!loading && !event) return null
 
   const date = event ? new Date(`${event.date}T12:00:00`) : null
-  const today = new Date()
-  // Comparar días de calendario evita desfases por cambios de hora.
-  const days = date ? Math.max(0, Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000)) : 0
   const dimensions = 'relative block aspect-16/10 max-h-60 w-full overflow-hidden rounded-card'
 
   if (loading) return (
@@ -29,7 +27,7 @@ export default function EventCard({ event, loading }) {
       {event.image && <img src={event.image} alt="" className="absolute inset-0 size-full object-cover" onError={e => { e.currentTarget.hidden = true }} />}
       <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/45 to-ink/10" />
       <div className="absolute inset-4 flex flex-col justify-between">
-        <span className="self-start rounded-full bg-background px-3 py-1 text-[11px] font-semibold text-secondary">{days === 0 ? 'Hoy' : `En ${days} ${days === 1 ? 'día' : 'días'}`}</span>
+        <span className="self-start rounded-full bg-background px-3 py-1 text-[11px] font-semibold text-secondary">{formatDaysRemaining(event.daysRemaining ?? 0)}</span>
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[11px] font-medium">{new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long' }).format(date)} · {event.type}</p>

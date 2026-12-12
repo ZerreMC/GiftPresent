@@ -15,14 +15,6 @@
   visibility: hidden;
 }
 
-.home-carousel {
-  scrollbar-width: none;
-}
-
-.home-carousel::-webkit-scrollbar {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home-arrived > [data-home-dynamic] { animation: none; }
   .react-loading-skeleton::after { animation: none; display: none; }
