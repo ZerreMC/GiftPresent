@@ -1,0 +1,25 @@
+CREATE TYPE PERSON_RELATIONSHIP AS ENUM (
+    'FRIENDS',
+    'FAMILY',
+    'RELATIONSHIP',
+    'ACQUAINTANCE'
+);
+
+CREATE TYPE PREFERENCE_TYPE AS ENUM (
+    'PREFER',
+    'EXCLUDE'
+);
+
+CREATE TYPE gift_list_status AS ENUM (
+    'DRAFT',
+    'ACTIVE',
+    'COMPLETED',
+    'ARCHIVED'
+);
+
+CREATE TYPE gift_list_item_status AS ENUM (
+    'PENDING',
+    'RESERVED',
+    'PURCHASED',
+    'DISMISSED'
+);
