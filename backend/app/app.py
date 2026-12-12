@@ -7,7 +7,13 @@ from typing import Any
 from fastapi import FastAPI
 
 from app.database import create_pool
-from app.routers import health_router, people_router, profiles_router
+from app.routers import (
+    catalogs_router,
+    health_router,
+    people_router,
+    preferences_router,
+    profiles_router,
+)
 
 
 @asynccontextmanager
@@ -33,3 +39,5 @@ app = FastAPI(
 app.include_router(health_router)
 app.include_router(profiles_router)
 app.include_router(people_router)
+app.include_router(preferences_router)
+app.include_router(catalogs_router)
