@@ -38,6 +38,9 @@ Issues = "https://github.com/ZerreMC/GiftPresent/issues"
 [tool.uv]
 package = false
 
+[tool.vercel]
+entrypoint = "app.app:app"
+
 [dependency-groups]
 test = [
     "httpx",

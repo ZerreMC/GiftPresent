@@ -15,15 +15,15 @@ const relationships = { FAMILY: 'Familia', FRIENDS: 'Amigos', RELATIONSHIP: rela
 const buttonClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-button bg-secondary px-5 py-3 text-sm font-semibold text-background active:opacity-75'
 
 // La API proporcionará people, pending, error y onRetry. Conservar people al actualizar.
-export default function PersonList({ people = [], pending = false, error = null, onRetry }) {
+export default function PersonList({ people = [], pending = false, error = null, onRetry, integrated = true }) {
   const [search, setSearch] = useState('')
   const [relationship, setRelationship] = useState('')
   const [order, setOrder] = useState('birthday')
   const [showSkeletons, setShowSkeletons] = useState(false)
-  const loading = people == null && pending && !error
-  const hasPeople = Boolean(people?.length)
+  const loading = integrated && people == null && pending && !error
+  const hasPeople = integrated && Boolean(people?.length)
   const failed = Boolean(error) && !hasPeople
-  const empty = !loading && !failed && !hasPeople
+  const empty = integrated && !loading && !failed && !hasPeople
 
   useEffect(() => {
     if (!loading) return
@@ -66,9 +66,11 @@ export default function PersonList({ people = [], pending = false, error = null,
           {!empty && <Link to="/people/new" aria-label="Añadir persona" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-background active:opacity-75"><Plus size={24} aria-hidden="true" /></Link>}
         </header>
 
-        {error && hasPeople && <p role="alert" className="text-sm text-people">No se ha podido actualizar. Mostramos los datos anteriores.</p>}
+        {!integrated && <p role="status" className="rounded-card border border-border bg-background p-4 text-sm leading-6 text-muted">La conexión de personas todavía no está integrada. Esta pantalla no representa una lista vacía.</p>}
 
-        {(hasPeople || loading) && <>
+        {integrated && error && hasPeople && <p role="alert" className="text-sm text-people">No se ha podido actualizar. Mostramos los datos anteriores.</p>}
+
+        {integrated && (hasPeople || loading) && <>
           <div className="flex flex-col gap-4">
             <div className="flex min-h-12 items-center gap-2 rounded-input border border-border px-3 focus-within:border-secondary">
               <Search size={18} className="shrink-0 text-muted" aria-hidden="true" />
@@ -113,7 +115,7 @@ export default function PersonList({ people = [], pending = false, error = null,
           <Link to="/people/new" className={`${buttonClass} mt-7`}><Plus size={18} aria-hidden="true" />Añadir mi primera persona</Link>
         </section>}
 
-        {failed && <ErrorState
+        {integrated && failed && <ErrorState
           title="No pudimos cargar tu círculo"
           message="Comprueba tu conexión a internet e inténtalo de nuevo"
           onRetry={pending ? undefined : onRetry}

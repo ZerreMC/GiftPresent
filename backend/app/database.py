@@ -46,7 +46,7 @@ def create_pool() -> AsyncConnectionPool[AsyncConnection[DictRow]]:
         max_size=10,
         open=False,
         connection_class=AsyncConnection[DictRow],
-        kwargs={'row_factory': dict_row},
+        kwargs={"row_factory": dict_row, "prepare_threshold": None},
     )
 
 

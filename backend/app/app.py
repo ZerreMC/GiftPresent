@@ -5,7 +5,9 @@ from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
+from app.core import Settings
 from app.database import create_pool
 from app.routers import (
     catalogs_router,
@@ -36,8 +38,23 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-app.include_router(health_router)
-app.include_router(profiles_router)
+_allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in (Settings.FRONTEND_URL or "").split(",")
+    if origin.strip()
+]
+
+if _allowed_origins or Settings.FRONTEND_ORIGIN_REGEX:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_allowed_origins,
+        allow_origin_regex=Settings.FRONTEND_ORIGIN_REGEX,
+        allow_methods=["GET", "PATCH"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
+
 app.include_router(people_router)
 app.include_router(preferences_router)
 app.include_router(catalogs_router)
+app.include_router(health_router)
+app.include_router(profiles_router)
