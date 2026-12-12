@@ -1,0 +1,19 @@
+import { useState } from 'react'
+import { ChevronDown, Ruler, Shirt, Footprints, CircleUserRound } from 'lucide-react'
+
+function Block({ id, icon: Icon, title, summary, open, onToggle, children }) { return <section className="overflow-hidden rounded-card border border-border"><button type="button" className="flex min-h-16 w-full items-center gap-3 px-4 text-left" aria-expanded={open} aria-controls={`${id}-content`} onClick={onToggle}><Icon size={20} className="text-secondary" /><span className="min-w-0 flex-1"><strong className="block text-sm">{title}</strong><span className="block truncate text-xs text-muted">{summary}</span></span><ChevronDown size={18} className={`text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`} /></button><div id={`${id}-content`} hidden={!open}><div className="border-t border-border p-4">{children}</div></div></section> }
+
+export default function PersonMeasurements({ data, onChange, errors }) {
+  const [open, setOpen] = useState(() => {
+    const errorKey = ['clothing_size', 'shoe_size', 'ring_size', 'height_cm', 'weight_kg'].find(key => errors[key])
+    return ['height_cm', 'weight_kg'].includes(errorKey) ? 'body' : errorKey || 'clothing_size'
+  })
+  const set = (key, value) => onChange(key, value)
+  const block = key => setOpen(current => current === key ? '' : key)
+  return <div className="space-y-3">
+    <Block id="clothing_size" icon={Shirt} title="Ropa" summary={data.clothing_size || 'Sin especificar'} open={open === 'clothing_size'} onToggle={() => block('clothing_size')}><div className="flex flex-wrap gap-2">{['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(size => <button type="button" key={size} className="form-choice min-w-11 px-2" aria-pressed={data.clothing_size === size} onClick={() => set('clothing_size', size)}>{size}</button>)}</div><input className="form-field mt-3" maxLength={20} placeholder="Talla personalizada" value={data.clothing_size} onChange={event => set('clothing_size', event.target.value)} />{errors.clothing_size && <p className="form-error">{errors.clothing_size}</p>}</Block>
+    <Block id="shoe_size" icon={Footprints} title="Calzado" summary={data.shoe_size ? `${data.shoe_size}` : 'Sin especificar'} open={open === 'shoe_size'} onToggle={() => block('shoe_size')}><input className="form-field" inputMode="decimal" placeholder="Número europeo" value={data.shoe_size} onChange={event => set('shoe_size', event.target.value)} />{errors.shoe_size && <p className="form-error">{errors.shoe_size}</p>}</Block>
+    <Block id="ring_size" icon={CircleUserRound} title="Accesorios" summary={data.ring_size || 'Sin especificar'} open={open === 'ring_size'} onToggle={() => block('ring_size')}><input className="form-field" maxLength={20} placeholder="Talla de anillo" value={data.ring_size} onChange={event => set('ring_size', event.target.value)} />{errors.ring_size && <p className="form-error">{errors.ring_size}</p>}</Block>
+    <Block id="body" icon={Ruler} title="Medidas corporales" summary={data.height_cm || data.weight_kg ? `${data.height_cm ? `${data.height_cm} cm` : ''}${data.height_cm && data.weight_kg ? ' · ' : ''}${data.weight_kg ? `${data.weight_kg} kg` : ''}` : 'Sin especificar'} open={open === 'body'} onToggle={() => block('body')}><div className="grid grid-cols-2 gap-3"><div><label className="form-label" htmlFor="height">Altura (cm)</label><input id="height" className="form-field" inputMode="numeric" value={data.height_cm} onChange={event => set('height_cm', event.target.value)} />{errors.height_cm && <p className="form-error">{errors.height_cm}</p>}</div><div><label className="form-label" htmlFor="weight">Peso (kg)</label><input id="weight" className="form-field" inputMode="decimal" value={data.weight_kg} onChange={event => set('weight_kg', event.target.value)} />{errors.weight_kg && <p className="form-error">{errors.weight_kg}</p>}</div></div></Block>
+  </div>
+}
