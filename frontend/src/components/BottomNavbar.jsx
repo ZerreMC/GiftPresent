@@ -17,7 +17,7 @@ export default function BottomNavbar() {
   return (
     <nav
       aria-label="Navegación principal"
-      className="fixed inset-x-0 bottom-[calc(20px+env(safe-area-inset-bottom))] z-50 mx-auto grid h-18 w-[90%] max-w-96 grid-cols-4 items-center rounded-full bg-background shadow-navbar"
+      className="fixed inset-x-0 bottom-[calc(20px+env(safe-area-inset-bottom))] z-50 mx-auto grid h-18 w-[calc(100%-2*var(--spacing-app-gutter))] max-w-[min(390px,calc(var(--spacing-app-max)-2*var(--spacing-app-gutter)))] grid-cols-4 items-center rounded-full bg-background shadow-navbar"
     >
       {/* Un solo indicador se mueve entre las cuatro columnas. */}
       <div

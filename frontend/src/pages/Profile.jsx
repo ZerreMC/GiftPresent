@@ -1,4 +1,4 @@
-export default function People() {
+export default function Profile() {
   return (
     <section>
       <h1>Perfil</h1>
