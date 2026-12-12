@@ -2,14 +2,15 @@
 Application configuration.
 """
 
+from enum import StrEnum, unique
 from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from enum import StrEnum, unique
 
 # config.py -> core -> app -> backend -> repository root.
 REPOSITORY_ROOT: Path = Path(__file__).resolve().parents[3]
+
 
 @unique
 class LogLevel(StrEnum):
@@ -43,12 +44,12 @@ class _Settings(BaseSettings):
     # Supabase Auth
     SUPABASE_URL: str | None = Field(default=None, min_length=1)
     SUPABASE_JWT_SECRET: str | None = Field(default=None, min_length=1)
-    SUPABASE_JWT_AUDIENCE: str = Field(default="authenticated", min_length=1)
+    SUPABASE_JWT_AUDIENCE: str = Field(default='authenticated', min_length=1)
 
     model_config = SettingsConfigDict(
-        env_file=REPOSITORY_ROOT / ".env",
-        env_file_encoding="utf-8",
-        extra="ignore",
+        env_file=REPOSITORY_ROOT / '.env',
+        env_file_encoding='utf-8',
+        extra='ignore',
     )
 
 

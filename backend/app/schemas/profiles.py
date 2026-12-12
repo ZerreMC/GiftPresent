@@ -25,10 +25,11 @@ class ProfileUpdate(BaseModel):
     display_name: str | None = Field(default=None, min_length=1, max_length=100)
     avatar_url: str | None = None
 
-    @model_validator(mode="after")
-    def validate_patch(self) -> "ProfileUpdate":
+    @model_validator(mode='after')
+    def validate_patch(self) -> 'ProfileUpdate':  # noqa: N804 -- mode='after' validators are instance methods
+        """Require at least one field and forbid a null display_name."""
         if not self.model_fields_set:
-            raise ValueError("At least one field must be provided")
-        if "display_name" in self.model_fields_set and self.display_name is None:
-            raise ValueError("display_name cannot be null")
+            raise ValueError('At least one field must be provided')
+        if 'display_name' in self.model_fields_set and self.display_name is None:
+            raise ValueError('display_name cannot be null')
         return self
