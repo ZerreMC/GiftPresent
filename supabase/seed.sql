@@ -1,18 +1,9 @@
--- GiftPresent demo seed
+-- GiftPresent demo catalog seed
 -- Source: giftpresent.demo.json
 --
--- Loaded by `supabase db reset` after all migrations (configured in config.jsonc).
--- Intended for LOCAL DEVELOPMENT only. The demo Auth user is created with
--- password `demo1234`; never use this seed or credential in production.
---
--- Source-to-schema compatibility:
---   * The JSON uses relationship `FRIEND`; the current enum uses `FRIENDS`.
---     The seed maps FRIEND -> FRIENDS without changing the source document/schema.
---   * The JSON omits person_preference_categories.weight. The current schema
---     requires a weight between 1 and 5 for PREFER; a neutral value of 3 is
---     assigned to those rows. EXCLUDE rows keep weight NULL.
---   * The JSON contains no gift_lists or gift_list_items, so these tables
---     are intentionally not populated.
+-- Loads only the global catalogs (categories, brands) and the product catalog,
+-- so it is safe to apply to the public demo deployment. It creates no Auth
+-- users, profiles, people, interests or preferences.
 --
 -- Idempotent for the fixed demo identifiers: rows are inserted or refreshed
 -- by their primary keys. All statements run in one transaction.
@@ -20,49 +11,7 @@
 BEGIN;
 
 -- ---------------------------------------------------------------------------
--- 1. Supabase Auth identity
--- The auth.users trigger creates/updates public.user_profiles automatically.
--- ---------------------------------------------------------------------------
-
-INSERT INTO auth.users (
-    instance_id, id, aud, role, email, encrypted_password,
-    email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
-    created_at, updated_at, confirmation_token, recovery_token,
-    email_change_token_new, email_change
-)
-VALUES (
-    '00000000-0000-0000-0000-000000000000'::uuid,
-    'f814114a-44d4-5640-badb-1fc488008777'::uuid,
-    'authenticated',
-    'authenticated',
-    'demo@example.com',
-    crypt('demo1234', gen_salt('bf')),
-    now(),
-    '{"provider":"email","providers":["email"]}'::jsonb,
-    '{"display_name":"Demo"}'::jsonb,
-    now(), now(), '', '', '', ''
-)
-ON CONFLICT (id) DO UPDATE
-SET
-    email = EXCLUDED.email,
-    encrypted_password = EXCLUDED.encrypted_password,
-    email_confirmed_at = COALESCE(auth.users.email_confirmed_at, EXCLUDED.email_confirmed_at),
-    raw_app_meta_data = EXCLUDED.raw_app_meta_data,
-    raw_user_meta_data = EXCLUDED.raw_user_meta_data;
-
--- Explicit upsert also covers installations where the Auth profile trigger
--- did not run for an already-existing auth.users row.
-INSERT INTO public.user_profiles (id, display_name, email)
-VALUES (
-    'f814114a-44d4-5640-badb-1fc488008777'::uuid,
-    'Demo',
-    'demo@example.com'
-)
-ON CONFLICT (id) DO UPDATE
-SET display_name = EXCLUDED.display_name, email = EXCLUDED.email;
-
--- ---------------------------------------------------------------------------
--- 2. Global catalogs
+-- 1. Global catalogs
 -- ---------------------------------------------------------------------------
 
 INSERT INTO public.categories (id, parent_id, name, description)
@@ -130,37 +79,9 @@ VALUES
 ON CONFLICT (id) DO UPDATE
 SET name = EXCLUDED.name, website = EXCLUDED.website;
 
-INSERT INTO public.interests (id, name, description)
-VALUES
-    ('9e46f9c2-2fcd-5df6-9a8b-615c26cd64bb'::uuid, 'Fotografía', NULL),
-    ('8bcbe6ce-e09f-5db4-a24c-7ff1fb368d13'::uuid, 'Viajes', NULL),
-    ('a51563ea-1b8a-5975-ab25-c8e805e1f071'::uuid, 'Senderismo', NULL),
-    ('bc935a69-486e-5761-80b1-fa5078276c00'::uuid, 'Naturaleza', NULL),
-    ('e8bd6e3c-4fea-5ea3-8b1e-9344e371bf4c'::uuid, 'Café', NULL),
-    ('bd9bf664-9e51-5877-8b47-837b2c480483'::uuid, 'Barismo', NULL),
-    ('1fb5909a-7e07-5e4f-9046-812f3c83a271'::uuid, 'Cocina', NULL),
-    ('b5f362d3-e54d-5712-b8ec-cc4f14631fdf'::uuid, 'Repostería', NULL),
-    ('627753ab-c15b-5dc1-9206-be3166f84a48'::uuid, 'Lectura', NULL),
-    ('5c2fa103-7d44-5f8c-b9aa-fdd8a31527f1'::uuid, 'Literatura fantástica', NULL),
-    ('1b557f1a-92e3-5366-89dc-16682f262a33'::uuid, 'Juegos de mesa', NULL),
-    ('ecde8ed0-eaa1-5fb2-93fb-95b31a44d309'::uuid, 'Estrategia', NULL),
-    ('78dddfc7-907e-520c-bc7d-86f66c447e6d'::uuid, 'Música', NULL),
-    ('10d4f95a-49c3-571b-a205-dd9884c33149'::uuid, 'Producción musical', NULL),
-    ('99d202ff-7965-5753-89b0-90e9ac3600a8'::uuid, 'Videojuegos', NULL),
-    ('f0dfcf2a-8e2f-5d0f-b2e1-b8274cc2c77e'::uuid, 'Simulación', NULL),
-    ('26229593-db68-55f6-9c31-730ec50d4171'::uuid, 'Yoga', NULL),
-    ('8ff5f147-0838-5951-89e5-8f70d0ed5f88'::uuid, 'Meditación', NULL),
-    ('7e69efbf-d60c-5ab8-a013-4721ef973217'::uuid, 'Dibujo', NULL),
-    ('fe0769d4-06a2-5d88-a0cf-c875b7134a1e'::uuid, 'Acuarela', NULL),
-    ('32d75809-b325-5472-ad9a-4638f374597a'::uuid, 'Jardinería', NULL),
-    ('4173e59c-a955-5f3a-ad0b-acb7b5721bec'::uuid, 'Plantas de interior', NULL),
-    ('92d5042b-8d40-54fa-a25b-294d2a75f4e0'::uuid, 'Costura', NULL),
-    ('8b32282e-fbef-5935-be45-a111267bd7e7'::uuid, 'Bordado', NULL)
-ON CONFLICT (id) DO UPDATE
-SET name = EXCLUDED.name, description = EXCLUDED.description;
 
 -- ---------------------------------------------------------------------------
--- 3. Product catalog
+-- 2. Product catalog
 -- ---------------------------------------------------------------------------
 
 INSERT INTO public.products (
@@ -250,113 +171,5 @@ SET category_id = EXCLUDED.category_id,
     product_url = EXCLUDED.product_url,
     image_url = EXCLUDED.image_url,
     is_available = EXCLUDED.is_available;
-
--- ---------------------------------------------------------------------------
--- 4. People and preferences
--- ---------------------------------------------------------------------------
-
-INSERT INTO public.people (
-    id, owner_id, name, surname, nickname, relationship, birthday, description,
-    height_cm, weight_kg, clothing_size, shoe_size, ring_size
-)
-VALUES
-    ('9bb859ee-693e-5fc3-9543-436996ca8c4d'::uuid, 'f814114a-44d4-5640-badb-1fc488008777'::uuid, 'Laura', NULL, NULL, 'FRIENDS'::public.person_relationship, '1990-01-15', NULL, NULL, NULL, NULL, NULL, NULL),
-    ('98d86ed9-2642-5172-a4ef-ee47e604cc2a'::uuid, 'f814114a-44d4-5640-badb-1fc488008777'::uuid, 'Marc', NULL, NULL, 'FAMILY'::public.person_relationship, '1991-02-15', NULL, NULL, NULL, NULL, NULL, NULL),
-    ('53434409-e93a-52f0-9893-7f520ab5d9f7'::uuid, 'f814114a-44d4-5640-badb-1fc488008777'::uuid, 'Nora', NULL, NULL, 'RELATIONSHIP'::public.person_relationship, '1992-03-15', NULL, NULL, NULL, NULL, NULL, NULL),
-    ('f47a8bca-de02-5a40-b778-34f0c83def66'::uuid, 'f814114a-44d4-5640-badb-1fc488008777'::uuid, 'Pau', NULL, NULL, 'ACQUAINTANCE'::public.person_relationship, '1993-04-15', NULL, NULL, NULL, NULL, NULL, NULL),
-    ('9b38ff11-2e65-5dcc-aead-059d8d75be37'::uuid, 'f814114a-44d4-5640-badb-1fc488008777'::uuid, 'Inés', NULL, NULL, 'FRIENDS'::public.person_relationship, '1994-05-15', NULL, NULL, NULL, NULL, NULL, NULL)
-ON CONFLICT (id) DO UPDATE
-SET owner_id = EXCLUDED.owner_id,
-    name = EXCLUDED.name,
-    surname = EXCLUDED.surname,
-    nickname = EXCLUDED.nickname,
-    relationship = EXCLUDED.relationship,
-    birthday = EXCLUDED.birthday,
-    description = EXCLUDED.description,
-    height_cm = EXCLUDED.height_cm,
-    weight_kg = EXCLUDED.weight_kg,
-    clothing_size = EXCLUDED.clothing_size,
-    shoe_size = EXCLUDED.shoe_size,
-    ring_size = EXCLUDED.ring_size;
-
-INSERT INTO public.person_preferences (
-    id, person_id, budget_min, budget_max, currency,
-    additional_notes, recommendation_enabled
-)
-VALUES
-    ('edb5f0f6-2d87-5524-8b67-90d1bd4920bc'::uuid, '9bb859ee-693e-5fc3-9543-436996ca8c4d'::uuid, 10, 60, 'EUR', 'Viaja con poco equipaje. Prefiere accesorios compactos.', TRUE),
-    ('7fd82f0d-ccc4-5b79-b1f6-0d4aa06b3a17'::uuid, '98d86ed9-2642-5172-a4ef-ee47e604cc2a'::uuid, 5, 45, 'EUR', 'Prepara café a mano y hace pan los domingos.', TRUE),
-    ('10e99bda-c5b9-55e2-b1eb-26aeedaf9d9c'::uuid, '53434409-e93a-52f0-9893-7f520ab5d9f7'::uuid, 10, 80, 'EUR', 'Le gustan las sagas y las partidas cooperativas.', TRUE),
-    ('3f55bdb0-3f3b-5ac0-bff5-454198cdb288'::uuid, 'f47a8bca-de02-5a40-b778-34f0c83def66'::uuid, 5, 30, 'EUR', 'Juega en PC y comparte escritorio.', TRUE),
-    ('282bd440-0dcd-5fd4-a468-351e6e30cb22'::uuid, '9b38ff11-2e65-5dcc-aead-059d8d75be37'::uuid, 5, 60, 'EUR', 'Pinta acuarelas y borda durante los viajes.', TRUE)
-ON CONFLICT (id) DO UPDATE
-SET person_id = EXCLUDED.person_id,
-    budget_min = EXCLUDED.budget_min,
-    budget_max = EXCLUDED.budget_max,
-    currency = EXCLUDED.currency,
-    additional_notes = EXCLUDED.additional_notes,
-    recommendation_enabled = EXCLUDED.recommendation_enabled;
-
--- ---------------------------------------------------------------------------
--- 5. Person-to-interest relations
--- ---------------------------------------------------------------------------
-
-INSERT INTO public.person_interests (person_id, interest_id, relevance, notes)
-VALUES
-    ('9bb859ee-693e-5fc3-9543-436996ca8c4d'::uuid, '9e46f9c2-2fcd-5df6-9a8b-615c26cd64bb'::uuid, 5, NULL),
-    ('9bb859ee-693e-5fc3-9543-436996ca8c4d'::uuid, '8bcbe6ce-e09f-5db4-a24c-7ff1fb368d13'::uuid, 4, NULL),
-    ('9bb859ee-693e-5fc3-9543-436996ca8c4d'::uuid, 'a51563ea-1b8a-5975-ab25-c8e805e1f071'::uuid, 3, NULL),
-    ('98d86ed9-2642-5172-a4ef-ee47e604cc2a'::uuid, 'e8bd6e3c-4fea-5ea3-8b1e-9344e371bf4c'::uuid, 5, NULL),
-    ('98d86ed9-2642-5172-a4ef-ee47e604cc2a'::uuid, 'bd9bf664-9e51-5877-8b47-837b2c480483'::uuid, 4, NULL),
-    ('98d86ed9-2642-5172-a4ef-ee47e604cc2a'::uuid, '1fb5909a-7e07-5e4f-9046-812f3c83a271'::uuid, 3, NULL),
-    ('53434409-e93a-52f0-9893-7f520ab5d9f7'::uuid, '627753ab-c15b-5dc1-9206-be3166f84a48'::uuid, 5, NULL),
-    ('53434409-e93a-52f0-9893-7f520ab5d9f7'::uuid, '5c2fa103-7d44-5f8c-b9aa-fdd8a31527f1'::uuid, 4, NULL),
-    ('53434409-e93a-52f0-9893-7f520ab5d9f7'::uuid, '1b557f1a-92e3-5366-89dc-16682f262a33'::uuid, 3, NULL),
-    ('f47a8bca-de02-5a40-b778-34f0c83def66'::uuid, '99d202ff-7965-5753-89b0-90e9ac3600a8'::uuid, 5, NULL),
-    ('f47a8bca-de02-5a40-b778-34f0c83def66'::uuid, 'f0dfcf2a-8e2f-5d0f-b2e1-b8274cc2c77e'::uuid, 4, NULL),
-    ('f47a8bca-de02-5a40-b778-34f0c83def66'::uuid, '78dddfc7-907e-520c-bc7d-86f66c447e6d'::uuid, 3, NULL),
-    ('9b38ff11-2e65-5dcc-aead-059d8d75be37'::uuid, '7e69efbf-d60c-5ab8-a013-4721ef973217'::uuid, 5, NULL),
-    ('9b38ff11-2e65-5dcc-aead-059d8d75be37'::uuid, 'fe0769d4-06a2-5d88-a0cf-c875b7134a1e'::uuid, 4, NULL),
-    ('9b38ff11-2e65-5dcc-aead-059d8d75be37'::uuid, '92d5042b-8d40-54fa-a25b-294d2a75f4e0'::uuid, 3, NULL)
-ON CONFLICT (person_id, interest_id) DO UPDATE
-SET relevance = EXCLUDED.relevance, notes = EXCLUDED.notes;
-
--- ---------------------------------------------------------------------------
--- 6. Preference relations
--- ---------------------------------------------------------------------------
-
-INSERT INTO public.person_preference_categories (
-    person_preference_id, category_id, preference_type, weight
-)
-VALUES
-    ('edb5f0f6-2d87-5524-8b67-90d1bd4920bc'::uuid, '14089774-f1f6-5618-b540-ed94de28ce04'::uuid, 'PREFER'::public.preference_type, 3),
-    ('edb5f0f6-2d87-5524-8b67-90d1bd4920bc'::uuid, '2a0678a4-309e-5a2c-84bd-1ecc4cbdd208'::uuid, 'EXCLUDE'::public.preference_type, NULL),
-    ('7fd82f0d-ccc4-5b79-b1f6-0d4aa06b3a17'::uuid, 'e8d1469d-5749-5c61-8d8f-87de039a4b88'::uuid, 'PREFER'::public.preference_type, 3),
-    ('7fd82f0d-ccc4-5b79-b1f6-0d4aa06b3a17'::uuid, 'aa172c1f-535b-5acd-a6ba-158aacb1301c'::uuid, 'EXCLUDE'::public.preference_type, NULL),
-    ('10e99bda-c5b9-55e2-b1eb-26aeedaf9d9c'::uuid, '1e4404f5-72ef-593c-8b21-5b4647f556f1'::uuid, 'PREFER'::public.preference_type, 3),
-    ('10e99bda-c5b9-55e2-b1eb-26aeedaf9d9c'::uuid, '71397382-6f56-5788-bb6d-deabb146ca4d'::uuid, 'EXCLUDE'::public.preference_type, NULL),
-    ('3f55bdb0-3f3b-5ac0-bff5-454198cdb288'::uuid, '2a0678a4-309e-5a2c-84bd-1ecc4cbdd208'::uuid, 'PREFER'::public.preference_type, 3),
-    ('3f55bdb0-3f3b-5ac0-bff5-454198cdb288'::uuid, '53a1abfe-e43a-52aa-9d4d-d0231bde7c7c'::uuid, 'EXCLUDE'::public.preference_type, NULL),
-    ('282bd440-0dcd-5fd4-a468-351e6e30cb22'::uuid, '00f4ba99-5cb2-5dad-8885-2da85662b423'::uuid, 'PREFER'::public.preference_type, 3),
-    ('282bd440-0dcd-5fd4-a468-351e6e30cb22'::uuid, '14089774-f1f6-5618-b540-ed94de28ce04'::uuid, 'EXCLUDE'::public.preference_type, NULL)
-ON CONFLICT (person_preference_id, category_id) DO UPDATE
-SET preference_type = EXCLUDED.preference_type, weight = EXCLUDED.weight;
-
-INSERT INTO public.person_preference_brands (
-    person_preference_id, brand_id, preference_type
-)
-VALUES
-    ('edb5f0f6-2d87-5524-8b67-90d1bd4920bc'::uuid, '224c6ae4-f8df-5f21-97a0-1a914cd4228f'::uuid, 'PREFER'::public.preference_type),
-    ('edb5f0f6-2d87-5524-8b67-90d1bd4920bc'::uuid, 'd6ba14c1-bce1-5e7f-b246-65c3fa37a267'::uuid, 'EXCLUDE'::public.preference_type),
-    ('7fd82f0d-ccc4-5b79-b1f6-0d4aa06b3a17'::uuid, 'aa5a836e-1904-5222-a2b4-effa1e67d7f5'::uuid, 'PREFER'::public.preference_type),
-    ('7fd82f0d-ccc4-5b79-b1f6-0d4aa06b3a17'::uuid, '281c6aa0-60d8-571f-ad08-871ab1a312cd'::uuid, 'EXCLUDE'::public.preference_type),
-    ('10e99bda-c5b9-55e2-b1eb-26aeedaf9d9c'::uuid, 'c012d8c2-af5d-5289-abf9-cd3feeaf67ff'::uuid, 'PREFER'::public.preference_type),
-    ('10e99bda-c5b9-55e2-b1eb-26aeedaf9d9c'::uuid, 'b65175b3-58e6-5a81-a1ad-5a17e5ade395'::uuid, 'EXCLUDE'::public.preference_type),
-    ('3f55bdb0-3f3b-5ac0-bff5-454198cdb288'::uuid, 'd6ba14c1-bce1-5e7f-b246-65c3fa37a267'::uuid, 'PREFER'::public.preference_type),
-    ('3f55bdb0-3f3b-5ac0-bff5-454198cdb288'::uuid, '7806fc9d-bc41-5679-9294-fb16f117a8ff'::uuid, 'EXCLUDE'::public.preference_type),
-    ('282bd440-0dcd-5fd4-a468-351e6e30cb22'::uuid, '720a3be2-56a1-555c-8e0c-bab662c908cc'::uuid, 'PREFER'::public.preference_type),
-    ('282bd440-0dcd-5fd4-a468-351e6e30cb22'::uuid, '224c6ae4-f8df-5f21-97a0-1a914cd4228f'::uuid, 'EXCLUDE'::public.preference_type)
-ON CONFLICT (person_preference_id, brand_id) DO UPDATE
-SET preference_type = EXCLUDED.preference_type;
 
 COMMIT;

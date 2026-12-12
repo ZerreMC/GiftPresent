@@ -56,3 +56,6 @@ dev = [
     { include-group = "test" },
     { include-group = "lint" },
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
