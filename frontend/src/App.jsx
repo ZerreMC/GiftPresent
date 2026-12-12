@@ -6,6 +6,7 @@ import Wishlist from './pages/Wishlist.jsx'
 import Profile from './pages/Profile.jsx'
 import PersonForm from './components/people/PersonForm.jsx'
 import PersonDetail from './components/people/PersonDetail.jsx'
+import PersonList from './components/people/PersonList.jsx'
 import WishForm from './components/wishlist/WishForm.jsx'
 
 export default function App() {
@@ -14,7 +15,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/people" element={<People />}>
-          <Route index element={<section><h1>Personas</h1></section>} />
+          <Route index element={<PersonList />} />
           <Route path="new" element={<PersonForm />} />
           <Route path=":id" element={<PersonDetail />} />
         </Route>
