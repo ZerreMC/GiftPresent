@@ -2,6 +2,7 @@
 export const relationshipOptions = {
   FRIENDS: 'Amistad', RELATIONSHIP: 'Pareja', FAMILY: 'Familiar', ACQUAINTANCE: 'Conocido',
 }
+export const relationshipKey = value => value === 'FRIEND' ? 'FRIENDS' : value
 
 export function localToday() {
   const date = new Date()
@@ -12,7 +13,7 @@ export function createPersonDraft(initial = {}) {
   const person = initial.person ?? {}
   const preferences = initial.preferences ?? {}
   return {
-    person: Object.fromEntries(['name', 'surname', 'nickname', 'relationship', 'birthday', 'description', 'clothing_size', 'shoe_size', 'ring_size', 'height_cm', 'weight_kg'].map(key => [key, String(person[key] ?? '')])),
+    person: Object.fromEntries(['name', 'surname', 'nickname', 'relationship', 'birthday', 'description', 'clothing_size', 'shoe_size', 'ring_size', 'height_cm', 'weight_kg'].map(key => [key, key === 'relationship' ? relationshipKey(String(person[key] ?? '')) : String(person[key] ?? '')])),
     preferences: Object.fromEntries(['budget_min', 'budget_max', 'additional_notes'].map(key => [key, String(preferences[key] ?? '')])),
     interests: (initial.interests ?? []).map(item => ({ ...item, notes: item.notes ?? '' })),
     categories: (initial.categories ?? []).map(item => ({ ...item })),
@@ -28,7 +29,7 @@ export function validatePersonDraft(data, step) {
     for (const key of ['name', 'surname', 'nickname']) {
       if ([...p[key]].length > 100) errors[key] = 'Utiliza como máximo 100 caracteres.'
     }
-    if (!Object.hasOwn(relationshipOptions, p.relationship)) errors.relationship = 'Selecciona una relación.'
+    if (!Object.hasOwn(relationshipOptions, relationshipKey(p.relationship))) errors.relationship = 'Selecciona una relación.'
     if (p.birthday) {
       const date = new Date(`${p.birthday}T12:00:00Z`)
       if (!/^\d{4}-\d{2}-\d{2}$/.test(p.birthday) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== p.birthday) errors.birthday = 'Introduce una fecha válida.'
@@ -64,6 +65,7 @@ export function preparePersonSave(data) {
   const optional = value => value.trim() || null
   const numeric = value => value === '' ? null : Number(value)
   const person = Object.fromEntries(Object.entries(data.person).map(([key, value]) => [key, optional(value)]))
+  person.relationship = relationshipKey(person.relationship)
   for (const key of ['height_cm', 'weight_kg', 'shoe_size']) person[key] = numeric(data.person[key])
   return {
     person,

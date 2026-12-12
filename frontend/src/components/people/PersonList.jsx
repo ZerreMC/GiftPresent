@@ -8,9 +8,9 @@ import SortDropdown from './SortDropdown.jsx'
 import ErrorState from '../ErrorState.jsx'
 import { getBirthday } from './personDates.js'
 import { normalizeText as normalize } from '../../utils/normalizeText.js'
+import { relationshipKey, relationshipOptions } from './personFormData.js'
 
-const relationships = { FAMILY: 'Familia', FRIEND: 'Amigos', RELATIONSHIP: 'Pareja', ACQUAINTANCE: 'Conocidos' }
-const relationshipKey = value => value === 'FRIENDS' ? 'FRIEND' : value
+const relationships = { FAMILY: 'Familia', FRIENDS: 'Amigos', RELATIONSHIP: relationshipOptions.RELATIONSHIP, ACQUAINTANCE: 'Conocidos' }
 
 const buttonClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-button bg-secondary px-5 py-3 text-sm font-semibold text-background active:opacity-75'
 
@@ -37,7 +37,7 @@ export default function PersonList({ people = [], pending = false, error = null,
   const query = normalize(search)
   const today = new Date()
   const results = (people ?? []).filter(person => {
-    const matchesRelationship = !relationship || relationshipKey(person.relationship) === relationship
+    const matchesRelationship = !relationship || relationshipKey(person.relationship) === relationshipKey(relationship)
     const name = normalize([person.name, person.surname].filter(Boolean).join(' '))
     return matchesRelationship && (name.includes(query) || normalize(person.nickname).includes(query))
   }).map(person => ({ person, birthday: getBirthday(person.birthday, today) }))

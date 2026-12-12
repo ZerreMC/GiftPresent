@@ -11,10 +11,7 @@
 }
 
 /* Reserve the final layout while short requests finish, without flashing skeletons. */
-.home-waiting .react-loading-skeleton {
-  visibility: hidden;
-}
-
+.home-waiting .react-loading-skeleton,
 .people-waiting .react-loading-skeleton {
   visibility: hidden;
 }
@@ -45,9 +42,6 @@
 .form-icon-button { display: inline-flex; min-height: 40px; min-width: 40px; align-items: center; justify-content: center; border-radius: 999px; color: var(--color-muted); transition: color 180ms ease, background-color 180ms ease, transform 180ms ease; }
 .form-icon-button:hover { background: var(--color-sage); color: var(--color-secondary); }
 .form-error { margin-top: .35rem; color: var(--color-people); font-size: .75rem; line-height: 1.25rem; }
-.form-success { align-items: center; justify-content: center; gap: .75rem; text-align: center; }
-.form-success h1 { font-size: 1.35rem; font-weight: 600; }
-.form-success p { color: var(--color-muted); font-size: .875rem; }
 .form-save-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.5rem; background: rgb(38 39 36 / 28%); backdrop-filter: blur(5px); animation: form-overlay-in 180ms ease-out both; }
 .form-save-splash { display: flex; width: min(100%, 340px); flex-direction: column; align-items: center; gap: .75rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-background); padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow-card); animation: form-splash-in 220ms cubic-bezier(.22,1,.36,1) both; }
 .form-save-check { display: grid; width: 72px; height: 72px; place-items: center; border: 3px solid var(--color-secondary); border-radius: 50%; color: var(--color-secondary); animation: form-check-in 420ms cubic-bezier(.22,1,.36,1) both; }
