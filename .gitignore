@@ -32,6 +32,12 @@ dist/
 .venv/
 __pycache__/
 
+## Python version file:
+.python-version
+
+# Coverage file:
+**coverage**
+
 # Supabase local state
 supabase/.temp/
 supabase/.branches/

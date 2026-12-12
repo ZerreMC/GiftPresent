@@ -1,0 +1,55 @@
+
+[project]
+name = "giftpresent"
+version = "0.1.0"
+description = "A collaborative platform for organizing gift lists and discovering gift ideas."
+authors = [
+    { name = "Guillem Pozo Sebastián", email = "58363308+guillem-ps@users.noreply.github.com" },
+    { name = "Sebastian J. Gutierrez", email = "zerreytug.gll@gmail.com" },
+    { name = "Jordi Trigo Peinado", email = "jtrigo@gmail.com" },
+]
+license = "MIT"
+license-files = ["LICENSE.md"]
+readme = "README.md"
+requires-python = ">=3.13"
+
+dependencies = [
+    "fastapi",
+    "psycopg[binary,pool]",
+    "pydantic-settings",
+    "pyjwt[crypto]",
+    "uvicorn[standard]",
+]
+
+keywords = [
+    "gift",
+    "gift-lists",
+    "gift-recommendations",
+    "gift-organizer",
+    "fastapi",
+    "postgresql",
+]
+
+[project.urls]
+Homepage = "https://github.com/ZerreMC/GiftPresent"
+Repository = "https://github.com/ZerreMC/GiftPresent"
+Issues = "https://github.com/ZerreMC/GiftPresent/issues"
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+test = [
+    "httpx",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+]
+lint = [
+    "ruff",
+    "ty",
+]
+dev = [
+    { include-group = "test" },
+    { include-group = "lint" },
+]
