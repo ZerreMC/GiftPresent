@@ -8,9 +8,9 @@ import Home from './pages/Home.jsx'
 import People from './pages/People.jsx'
 import Wishlist from './pages/Wishlist.jsx'
 import Profile from './pages/Profile.jsx'
-import PersonForm from './components/people/PersonForm.jsx'
+import NewPersonRoute from './components/people/NewPersonRoute.jsx'
 import PersonDetail from './components/people/PersonDetail.jsx'
-import PersonList from './components/people/PersonList.jsx'
+import PeopleListRoute from './components/people/PeopleListRoute.jsx'
 import WishForm from './components/wishlist/WishForm.jsx'
 import BottomNavbar from './components/BottomNavbar.jsx'
 
@@ -37,8 +37,8 @@ function AuthenticatedApp({ session, profileState, onProfileChange, onRetryProfi
     <Routes>
       <Route path="/" element={<Home profile={profile} account={account} loading={profileState?.loading ?? true} error={profileState?.error ?? null} onRetry={onRetryProfile} />} />
       <Route path="/people" element={<People />}>
-        <Route index element={<PersonList integrated={false} />} />
-        <Route path="new" element={<PersonForm />} />
+        <Route index element={<PeopleListRoute userId={session.user.id} />} />
+        <Route path="new" element={<NewPersonRoute userId={session.user.id} />} />
         <Route path=":id" element={<PersonDetail />} />
       </Route>
       <Route path="/wishlist" element={<Wishlist />}>

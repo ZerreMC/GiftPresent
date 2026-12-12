@@ -55,7 +55,7 @@ def _concurrent_change() -> HTTPException:
 async def read_person_preferences(
     person_id: UUID,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> PersonPreferencesResponse:
     """Return the current user's complete preference configuration for a person."""
     if not await person_exists(connection, user.id, person_id):
@@ -86,7 +86,7 @@ async def replace_person_preferences(
     person_id: UUID,
     payload: PersonPreferencesPut,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> PersonPreferencesResponse:
     """Create or replace the preference configuration and its related collections."""
     if not await person_exists(connection, user.id, person_id):
@@ -115,7 +115,7 @@ async def patch_preferences(
     person_id: UUID,
     payload: PersonPreferencesPatch,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> PersonPreferencesResponse:
     """Update supplied preference fields; supplied collections are fully replaced."""
     if not await person_exists(connection, user.id, person_id):

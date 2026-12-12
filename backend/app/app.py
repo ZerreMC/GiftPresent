@@ -49,7 +49,7 @@ if _allowed_origins or Settings.FRONTEND_ORIGIN_REGEX:
         CORSMiddleware,
         allow_origins=_allowed_origins,
         allow_origin_regex=Settings.FRONTEND_ORIGIN_REGEX,
-        allow_methods=["GET", "PATCH"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
     )
 

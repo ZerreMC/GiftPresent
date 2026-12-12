@@ -12,10 +12,11 @@ export class ApiError extends Error {
   }
 }
 
-function messageForStatus(status, detail) {
+function messageForStatus(status, detail, path = '') {
   if (status === 401) return 'Tu sesión ya no es válida. Inicia sesión de nuevo.'
   if (status === 403) return 'No tienes permiso para realizar esta acción.'
-  if (status === 404) return 'No encontramos el perfil de esta cuenta.'
+  if (status === 404) return path.startsWith('/profiles') ? 'No encontramos el perfil de esta cuenta.' : 'No encontramos lo que buscas.'
+  if (status === 409) return 'Los datos cambiaron mientras guardabas. Inténtalo de nuevo.'
   if (status === 422) {
     const message = Array.isArray(detail) ? detail.map(item => item.msg).filter(Boolean).join(' ') : detail
     return typeof message === 'string' && message ? `Revisa los datos: ${message}` : 'El servidor no acepta esos datos. Revísalos e inténtalo de nuevo.'
@@ -60,7 +61,21 @@ function assertProfile(profile) {
   return profile
 }
 
-async function request(path, { method = 'GET', body, signal, expectedUserId } = {}) {
+function assertPage(page) {
+  if (!page || typeof page !== 'object' || !Array.isArray(page.items) || typeof page.total !== 'number') {
+    throw new ApiError('El servidor devolvió un listado con un formato inesperado.')
+  }
+  return page
+}
+
+function assertWithId(item) {
+  if (!item || typeof item !== 'object' || typeof item.id !== 'string') {
+    throw new ApiError('El servidor devolvió una respuesta con un formato inesperado.')
+  }
+  return item
+}
+
+async function request(path, { method = 'GET', body, signal, expectedUserId, parse = value => value } = {}) {
   if (!supabase) throw new ApiError('Falta configurar la conexión de autenticación.')
   const baseUrl = getApiBaseUrl()
   if (signal?.aborted) throw new DOMException('Solicitud cancelada.', 'AbortError')
@@ -103,7 +118,7 @@ async function request(path, { method = 'GET', body, signal, expectedUserId } = 
     if (session.access_token === firstAccessToken) {
       const refreshed = await supabase.auth.refreshSession()
       if (refreshed.error || !refreshed.data.session?.access_token) {
-        throw new ApiError(messageForStatus(401, detailFrom(result.responseBody)), 401, detailFrom(result.responseBody))
+        throw new ApiError(messageForStatus(401, detailFrom(result.responseBody), path), 401, detailFrom(result.responseBody))
       }
       session = assertSameUser(refreshed.data.session, expectedUserId || session.user.id)
     } else {
@@ -115,17 +130,49 @@ async function request(path, { method = 'GET', body, signal, expectedUserId } = 
 
   if (!result.response.ok) {
     const detail = detailFrom(result.responseBody)
-    throw new ApiError(messageForStatus(result.response.status, detail), result.response.status, detail)
+    throw new ApiError(messageForStatus(result.response.status, detail, path), result.response.status, detail)
   }
-  return assertProfile(result.responseBody)
+  return parse(result.responseBody)
 }
 
 export function getMyProfile({ signal, userId } = {}) {
-  return request('/profiles/me', { signal, expectedUserId: userId })
+  return request('/profiles/me', { signal, expectedUserId: userId, parse: assertProfile })
 }
 
 export function updateMyProfile(changes, { signal, userId } = {}) {
-  return request('/profiles/me', { method: 'PATCH', body: changes, signal, expectedUserId: userId })
+  return request('/profiles/me', { method: 'PATCH', body: changes, signal, expectedUserId: userId, parse: assertProfile })
+}
+
+// El backend limita cada página a 100 elementos; se piden todas las páginas.
+async function listAll(path, { signal, userId } = {}) {
+  const pageSize = 100
+  const items = []
+  for (let offset = 0; ; offset += pageSize) {
+    const page = await request(`${path}?limit=${pageSize}&offset=${offset}`, { signal, expectedUserId: userId, parse: assertPage })
+    items.push(...page.items)
+    if (page.items.length < pageSize || items.length >= page.total) return items
+  }
+}
+
+export function listPeople(options) {
+  return listAll('/people', options)
+}
+
+export function createPerson(person, { signal, userId } = {}) {
+  return request('/people', { method: 'POST', body: person, signal, expectedUserId: userId, parse: assertWithId })
+}
+
+export function updatePerson(personId, changes, { signal, userId } = {}) {
+  return request(`/people/${encodeURIComponent(personId)}`, { method: 'PATCH', body: changes, signal, expectedUserId: userId, parse: assertWithId })
+}
+
+export function replacePersonPreferences(personId, preferences, { signal, userId } = {}) {
+  return request(`/people/${encodeURIComponent(personId)}/preferences`, { method: 'PUT', body: preferences, signal, expectedUserId: userId, parse: assertWithId })
+}
+
+export async function listCatalogs(options) {
+  const [interests, categories, brands] = await Promise.all(['/interests', '/categories', '/brands'].map(path => listAll(path, options)))
+  return { interests, categories, brands }
 }
 
 export function getHealth({ ready = false, signal } = {}) {
