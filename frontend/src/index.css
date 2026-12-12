@@ -1,1 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Google Sans Flex", Arial, sans-serif;
+
+  /* Colors */
+  --color-background: #F9F7F2;
+  --color-primary: #DC6B3F;
+  --color-secondary: #185D56;
+  --color-people: #A64B2A;
+  --color-wishlist: #A33950;
+  --color-profile: #73531D;
+  --color-ink: #262724;
+  --color-muted: #716E68;
+  --color-sage: #DFE8E0;
+  --color-peach: #EDDFD7;
+  --color-border: #E2DCD2;
+
+  /* Border radius */
+  --radius-card: 24px;
+  --radius-button: 16px;
+  --radius-input: 12px;
+
+  /* Shadows */
+  --shadow-card: 0 12px 32px rgb(41 39 34 / 10%);
+  --shadow-navbar: 0 8px 32px rgb(40 35 30 / 18%);
+}
+
+@layer base {
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+}
