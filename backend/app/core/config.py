@@ -8,8 +8,8 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from enum import StrEnum, unique
 
-BACKEND_ROOT: Path = Path(__file__).resolve().parents[3] # From backend/app/core/config.py to ~/.env
-
+# config.py -> core -> app -> backend -> repository root.
+REPOSITORY_ROOT: Path = Path(__file__).resolve().parents[3]
 
 @unique
 class LogLevel(StrEnum):
@@ -41,7 +41,7 @@ class _Settings(BaseSettings):
     DATABASE_NAME: str = Field(default=..., min_length=1)
 
     model_config = SettingsConfigDict(
-        env_file=BACKEND_ROOT / ".env",
+        env_file=REPOSITORY_ROOT / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
     )

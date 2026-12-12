@@ -21,11 +21,8 @@
     // The maximum number of connections in the local PostgREST database pool. Left unset, the default
     // pool size is unchanged.
     // "db_pool": 10,
-    // Controls whether new tables, views, sequences and functions created in the `public` schema by
-    // `postgres` are reachable through the Data API roles (`anon`, `authenticated`, `service_role`)
-    // without explicit GRANTs, matching the cloud default. Set to `false` to require explicit GRANTs
-    // instead. Left unset, a fresh project falls back to `true`.
-    // "auto_expose_new_tables": true,
+    // Require explicit GRANTs before new public objects become reachable through the Data API.
+    "auto_expose_new_tables": false,
 
     "tls": {
       // Enable HTTPS endpoints locally using a self-signed certificate.
@@ -186,11 +183,14 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "http://127.0.0.1:3000",
+    "site_url": "http://localhost:5173",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
-    // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    // URL patterns that auth providers are permitted to redirect to after authentication.
+    "additional_redirect_urls": [
+      "http://localhost:5173/**",
+      "http://127.0.0.1:5173/**"
+    ],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -209,8 +209,8 @@
     // Allow/disallow testing manual linking of accounts
     "enable_manual_linking": false,
     // Passwords shorter than this value will be rejected as weak. Minimum 6, recommended 8 or more.
-    "minimum_password_length": 6,
     // Passwords that do not meet the following requirements will be rejected as weak. Supported values
+    "minimum_password_length": 8,
     // are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
     "password_requirements": "",
 
@@ -260,6 +260,7 @@
       // If enabled, users need to confirm their email address before signing in.
       "enable_confirmations": false,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
+      // Disabled for local development only; enable for production.
       "secure_password_change": false,
       // If enabled, users will need to provide their current password to change their password, unless
       // they signed in with a one-time password, magic link, or recovery link.
