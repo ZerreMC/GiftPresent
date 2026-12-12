@@ -3,9 +3,11 @@ from contextlib import asynccontextmanager
 from typing import Any, AsyncGenerator
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import create_pool
 from app.routers import health_router, profiles_router
+from app.core import Settings
 
 
 @asynccontextmanager
@@ -29,3 +31,11 @@ app = FastAPI(
 
 app.include_router(health_router)
 app.include_router(profiles_router)
+
+if Settings.FRONTEND_URL:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[Settings.FRONTEND_URL.rstrip("/")],
+        allow_methods=["GET", "PATCH"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
