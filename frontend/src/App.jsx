@@ -7,7 +7,7 @@ import Profile from './pages/Profile.jsx'
 
 export default function App() {
   return (
-    <div className="min-h-dvh pb-[calc(112px+env(safe-area-inset-bottom))]">
+    <div className="mx-auto min-h-dvh w-full max-w-app-max overflow-x-clip bg-background px-app-gutter pt-app-top pb-[calc(var(--spacing-app-bottom)+env(safe-area-inset-bottom))]">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/people" element={<People />} />
