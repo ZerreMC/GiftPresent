@@ -3,10 +3,7 @@ import { LogOut, UserRound } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { updateMyProfile } from '../api.js'
 import { supabase } from '../supabase.js'
-
-function initialsFor(name = '') {
-  return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0].toLocaleUpperCase('es')).join('') || '?'
-}
+import { getInitials } from '../utils/getInitials.js'
 
 export default function Profile({ profile, account, loading, error, userId, onProfileChange, onRetry }) {
   const navigate = useNavigate()
@@ -72,7 +69,7 @@ export default function Profile({ profile, account, loading, error, userId, onPr
     </section>}
     <section className="flex items-center gap-4">
       <div className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sage text-xl font-semibold text-secondary">
-        <span aria-hidden="true">{initialsFor(name)}</span>
+        <span aria-hidden="true">{getInitials(name)}</span>
         {avatarUrl && <img src={avatarUrl} alt="" className="absolute inset-0 size-full object-cover" onError={event => { event.currentTarget.hidden = true }} />}
       </div>
       <div className="min-w-0"><p className="truncate text-lg font-semibold">{name || 'Nombre no disponible'}</p><p className="truncate text-sm text-muted">{email}</p></div>

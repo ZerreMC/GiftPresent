@@ -48,7 +48,9 @@ def create_pool() -> AsyncConnectionPool:
         min_size=1,
         max_size=10,
         open=False,
-        kwargs={"row_factory": dict_row},
+        # prepare_threshold=None: server-side prepared statements break with
+        # Supabase's transaction pooler (port 6543), required on Vercel (IPv4).
+        kwargs={"row_factory": dict_row, "prepare_threshold": None},
     )
 
 

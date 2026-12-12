@@ -46,7 +46,7 @@ function assertSameUser(session, expectedUserId) {
 }
 
 function getApiBaseUrl() {
-  if (!apiBaseUrl) throw new ApiError('Configura VITE_API_URL para conectar con FastAPI en producción.')
+  if (!apiBaseUrl) throw new ApiError('Configura VITE_API_URL en Vercel para conectar con FastAPI en producción.')
   return apiBaseUrl
 }
 

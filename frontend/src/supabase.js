@@ -5,7 +5,7 @@ const supabaseUrl = env.VITE_SUPABASE_URL?.trim()
 const publishableKey = env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()
 
 export const supabaseConfigError = !supabaseUrl || !publishableKey
-  ? 'Configura VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY en el archivo .env de la raíz.'
+  ? 'Configura VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY (.env de la raíz en local, Environment Variables en Vercel).'
   : (() => {
       try {
         const url = new URL(supabaseUrl)

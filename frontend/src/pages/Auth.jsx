@@ -50,7 +50,10 @@ export default function Auth({ configurationError, initialError = '' }) {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { display_name: name.trim() } },
+          options: {
+            data: { display_name: name.trim() },
+            emailRedirectTo: window.location.origin,
+          },
         })
         if (error) throw error
         if (!data.session) {
