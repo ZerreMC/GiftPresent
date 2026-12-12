@@ -27,7 +27,7 @@ router = APIRouter(prefix='/people', tags=['People'])
 )
 async def read_people(
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
     search: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -63,7 +63,7 @@ async def read_people(
 async def add_person(
     payload: PersonCreate,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> PersonResponse:
     """Create a person owned by the current user."""
     person = await create_person(
@@ -82,7 +82,7 @@ async def add_person(
 async def read_person(
     person_id: UUID,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> PersonResponse:
     """Return one of the current user's people."""
     person = await get_person(connection, user.id, person_id)
@@ -103,7 +103,7 @@ async def patch_person(
     person_id: UUID,
     payload: PersonUpdate,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> PersonResponse:
     """Partially update one of the current user's people."""
     person = await update_person(
@@ -128,7 +128,7 @@ async def patch_person(
 async def remove_person(
     person_id: UUID,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> Response:
     """Delete one of the current user's people."""
     deleted = await delete_person(connection, user.id, person_id)

@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class ProfileResponse(BaseModel):
@@ -24,6 +24,17 @@ class ProfileUpdate(BaseModel):
 
     display_name: str | None = Field(default=None, min_length=1, max_length=100)
     avatar_url: str | None = None
+
+    @field_validator('display_name')
+    @classmethod
+    def normalize_display_name(cls, value: str | None) -> str | None:
+        """Strip whitespace and reject a blank display name."""
+        if value is None:
+            return value
+        value = value.strip()
+        if not value:
+            raise ValueError('display_name cannot be blank')
+        return value
 
     @model_validator(mode='after')
     def validate_patch(self) -> 'ProfileUpdate':  # noqa: N804 -- mode='after' validators are instance methods

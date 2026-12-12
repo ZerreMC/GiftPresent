@@ -20,7 +20,7 @@ router = APIRouter(prefix='/profiles', tags=['Profiles'])
 )
 async def read_my_profile(
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> ProfileResponse:
     """Return the current user's profile."""
     profile = await get_profile(connection, user.id)
@@ -40,7 +40,7 @@ async def read_my_profile(
 async def patch_my_profile(
     changes: ProfileUpdate,
     user: Annotated[CurrentUser, Depends(get_current_user)],
-    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection)],
+    connection: Annotated[AsyncConnection[DictRow], Depends(get_user_connection, scope='function')],
 ) -> ProfileResponse:
     """Partially update the current user's profile."""
     profile = await update_profile(
