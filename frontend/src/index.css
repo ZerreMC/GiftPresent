@@ -1,9 +1,34 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
+@keyframes home-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.home-arrived > [data-home-dynamic] {
+  animation: home-reveal 200ms ease-out;
+}
+
+/* Reserve the final layout while short requests finish, without flashing skeletons. */
+.home-waiting .react-loading-skeleton {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-arrived > [data-home-dynamic] { animation: none; }
+  .react-loading-skeleton::after { animation: none; display: none; }
+}
+
 @theme {
   /* Typography */
   --font-sans: "Google Sans Flex", Arial, sans-serif;
+
+  /* Shared screen dimensions */
+  --spacing-app-max: 430px;
+  --spacing-app-gutter: 20px;
+  --spacing-app-top: 24px;
+  --spacing-app-bottom: 120px;
 
   /* Colors */
   --color-background: #F9F7F2;
@@ -32,7 +57,7 @@
   body {
     min-width: 320px;
     min-height: 100dvh;
-    background-color: var(--color-background);
+    background-color: var(--color-border);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
